@@ -37,6 +37,44 @@
 .wedding-media--contain picture { display: grid; place-items: center; }
 .wedding-media--contain img { max-height: min(38rem, 70vh); object-fit: contain; }
 
+.wedding-applications {
+    border-block: 1px solid var(--wedding-line);
+}
+
+.wedding-applications__header {
+    max-width: 52rem;
+}
+
+.wedding-applications__note {
+    margin-top: 1rem !important;
+    font-size: .95em;
+}
+
+.wedding-applications__gallery,
+.wedding-application-group__media {
+    display: grid;
+    gap: var(--wedding-masonry-gap);
+}
+
+.wedding-applications__gallery {
+    gap: clamp(2rem, 4vw, 4rem);
+}
+
+.wedding-application-group {
+    min-width: 0;
+}
+
+.wedding-application-group h3 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+    line-height: 1.15;
+}
+
+.wedding-application-group__media img {
+    height: auto;
+    object-fit: contain;
+}
+
 .wedding-placeholder { display: grid; min-width: 0; padding: clamp(1.25rem, 3vw, 2rem); place-items: center; border: 1px dashed #8f8f8f; border-radius: var(--radius-media); background: #e4e4e4; color: #4a4a4a; text-align: center; }
 .wedding-section--soft .wedding-placeholder { border-color: #888; background: #fff; }
 .wedding-placeholder--landscape { aspect-ratio: 3 / 2; }
@@ -59,6 +97,10 @@
     .wedding-brief-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .wedding-identity-grid, .wedding-print-grid, .wedding-digital-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .wedding-context-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+    .wedding-applications__gallery { grid-template-columns: minmax(0, 1fr); }
+    .wedding-application-group--bottles .wedding-application-group__media,
+    .wedding-application-group--seating .wedding-application-group__media,
+    .wedding-application-group--dessert .wedding-application-group__media { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .wedding-masonry { overflow: visible; }
     .wedding-masonry .swiper-wrapper { display: block; columns: 2; column-gap: var(--wedding-masonry-gap); transform: none !important; }
     .wedding-masonry .swiper-slide { display: block; width: 100% !important; margin: 0 0 var(--wedding-masonry-gap); padding: 0; break-inside: avoid; opacity: 1; transform: none; }
@@ -70,6 +112,10 @@
 @media (min-width: 1100px) {
     .wedding-identity-grid, .wedding-print-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .wedding-digital-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .wedding-applications__gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .wedding-application-group--bottles { grid-column: span 2; }
+    .wedding-application-group--seating .wedding-application-group__media { grid-template-columns: minmax(0, 1fr); }
+    .wedding-application-group--dessert { grid-column: 1 / -1; }
     .wedding-digital-grid--main [data-asset-number="17"],
     .wedding-digital-grid--gifts [data-asset-number="21"],
     .wedding-digital-grid--gifts [data-asset-number="22"] { grid-column: span 2; }
